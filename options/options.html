@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhantomHook API Key Setup</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="setup-container">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">🛡️</span>
+        <div>
+          <h1 class="brand-name">Phantom<span class="accent">Hook</span></h1>
+          <p class="subtitle">Optional API Key Setup</p>
+        </div>
+      </div>
+      <span class="badge">Optional</span>
+    </header>
+
+    <section class="intro-card">
+      <p>
+        PhantomHook works out of the box with its hosted backend. Add your own keys below only if you want to use your own OpenRouter or VirusTotal quota, or point the extension to a self-hosted backend.
+      </p>
+    </section>
+
+    <form id="apiKeysForm" class="form-card">
+      <div class="field-group">
+        <div class="field-header">
+          <label for="openrouterKey">OPENROUTER_API_KEY</label>
+          <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" class="key-link">
+            Get key at openrouter.ai/keys
+          </a>
+        </div>
+        <p class="field-help">
+          Sign in to OpenRouter, open the Keys page, create a key, and paste it here for AI page analysis. Leave blank to use the default backend key.
+        </p>
+        <div class="input-row">
+          <input type="password" id="openrouterKey" name="openrouterKey" placeholder="sk-or-v1-..." autocomplete="off" />
+          <button type="button" class="btn-toggle" data-target="openrouterKey">Show</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="virustotalKey">VIRUSTOTAL_API_KEY</label>
+          <a href="https://www.virustotal.com/gui/my-apikey" target="_blank" rel="noopener noreferrer" class="key-link">
+            Get key at virustotal.com/gui/my-apikey
+          </a>
+        </div>
+        <p class="field-help">
+          Sign in to VirusTotal, open your profile API Key page, copy your key, and paste it here for URL reputation checks. Leave blank to use the default backend key.
+        </p>
+        <div class="input-row">
+          <input type="password" id="virustotalKey" name="virustotalKey" placeholder="64-character VirusTotal key" autocomplete="off" />
+          <button type="button" class="btn-toggle" data-target="virustotalKey">Show</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="backendUrl">BACKEND_URL (Optional)</label>
+          <span class="default-tag">Default: Render hosted API</span>
+        </div>
+        <p class="field-help">
+          Leave blank to use https://inceptions404-backend.onrender.com/analyze, or enter your own self-hosted /analyze endpoint.
+        </p>
+        <div class="input-row">
+          <input type="url" id="backendUrl" name="backendUrl" placeholder="https://inceptions404-backend.onrender.com/analyze" autocomplete="off" />
+        </div>
+      </div>
+
+      <div id="statusMessage" class="status-message" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="saveBtn">Save Keys</button>
+        <button type="button" class="btn btn-secondary" id="skipBtn">Skip</button>
+        <button type="button" class="btn btn-ghost" id="clearBtn">Clear Saved Keys</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>
